@@ -16,3 +16,4 @@ The first version.
 - Enhanced games with a computer opponent
 - An opening announcement and the script that makes it
 - A Windows installer
+- Open source under the MIT License

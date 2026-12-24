@@ -16,6 +16,8 @@
 - [x] Automated tests, also run on GitHub
 - [x] Icon, executable and installer scripts
 - [x] Documentation
+- [x] MIT License
+- [x] Script that publishes releases on GitHub
 
 ## Needs a person
 
@@ -25,7 +27,6 @@
 - [ ] Record a better announcer voice, if wanted
 - [ ] Install, play and uninstall on a clean computer
 - [ ] Compare with a real unit
-- [ ] Choose a license
 
 ## Known limits
 

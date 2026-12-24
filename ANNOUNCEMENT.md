@@ -22,10 +22,12 @@ It has:
 - Practice that tells you how early or late you swung
 - Optional longer games, more pitches and a computer opponent
 
-It is written in Python and the source code is open to read. This is the first
-version, and reports from blind players are very welcome.
+It is written in Python and is open source under the MIT License. This is the
+first version, and reports from blind players are very welcome.
 
-Get it, read the instructions and report problems at
+Get the installer from the
+[latest release](https://github.com/krperry/led-baseball/releases/latest).
+Read the instructions and report problems at
 [github.com/krperry/led-baseball](https://github.com/krperry/led-baseball).
 
 This is a fan-made game and is not connected with Mattel.
