@@ -16,7 +16,7 @@ from opponent import Opponent
 from picture import HEIGHT, KEYS, WIDTH, Picture
 
 NAME = "LED Baseball"
-VERSION = "1.0.0"                # keep the same as pyproject.toml
+VERSION = "1.0.1"                # keep the same as pyproject.toml
 # PyInstaller unpacks our files to the folder named by sys._MEIPASS.
 ASSETS = Path(getattr(sys, "_MEIPASS", Path(__file__).parent)) / "assets"
 SETTINGS = Path(os.environ.get("APPDATA", Path.home())) / NAME \
@@ -99,6 +99,9 @@ HOW = {"Learn the sounds": " Press Enter to hear each one.",
 # ---- the keys ------------------------------------------------------------
 # Keys that screen reader users press for the screen reader, not the game.
 CONTROL_KEYS = (pygame.K_LCTRL, pygame.K_RCTRL)
+# While the announcer talks these only skip it: nobody has heard the menu.
+CHOOSE_KEYS = (pygame.K_RETURN, pygame.K_SPACE, pygame.K_RIGHT,
+               pygame.K_ESCAPE)
 READER_KEYS = CONTROL_KEYS + (
     pygame.K_LSHIFT, pygame.K_RSHIFT, pygame.K_LALT, pygame.K_RALT,
     pygame.K_LGUI, pygame.K_RGUI, pygame.K_CAPSLOCK, pygame.K_NUMLOCKCLEAR,
@@ -708,6 +711,8 @@ class App:
         if self.welcoming:
             self.stop_welcome()
             self.greet(0.5)              # unless this key says something
+            if key in CHOOSE_KEYS:       # the menu has not been heard yet
+                return
         if key == pygame.K_F1:
             self.show_help()
             return
@@ -1063,6 +1068,8 @@ class App:
             row = self.picture.item_at(x, y, len(self.page_items()),
                                        self.choice)
             if row is not None and self.page not in READING:
+                if self.welcoming:       # a click does choose
+                    self.stop_welcome()
                 self.choice = row
                 self.key(pygame.K_RETURN)
             return

@@ -37,6 +37,7 @@ def folder(tmp_path, monkeypatch):
 def app():
     """The app with a classic PRO 1 game just started."""
     a = make_app()
+    a.stop_welcome()
     a.key(pygame.K_RETURN)
     a.played = []
     really_play = a.play
@@ -593,6 +594,21 @@ def test_any_key_skips_the_announcer():
     a.key(pygame.K_x)
     run_for(a, 2)
     assert a.heard == [] and a.spoken[0].startswith("LED Baseball")
+
+
+@pytest.mark.parametrize("key", [pygame.K_RETURN, pygame.K_KP_ENTER,
+                                 pygame.K_SPACE, pygame.K_RIGHT,
+                                 pygame.K_ESCAPE])
+def test_skipping_the_announcer_leads_to_the_menu(key):
+    a = start_app()
+    run_for(a, 2)
+    a.key(key)
+    assert a.page == "Main menu" and not a.welcoming
+    run_for(a, 1)
+    assert len(a.spoken) == 1
+    assert a.spoken[0].startswith("LED Baseball")
+    a.key(pygame.K_DOWN)                 # the next key works in the menu
+    assert a.choice == 1
 
 
 def test_control_at_startup_does_not_silence_the_game():

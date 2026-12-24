@@ -1,7 +1,7 @@
 # LED Baseball 1.0: the 1978 handheld, playable by ear
 
 Remember the little cream-colored baseball game with the red lights? It is
-back as a free Windows game, for blind and sighted players alike.
+back as a free Windows game.
 
 LED Baseball recreates Mattel Electronics Baseball from 1978. The computer
 pitches fast balls, slow balls and curves. You time your swing, then hold a
