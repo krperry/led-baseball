@@ -20,16 +20,16 @@ from sounds import RATE
 
 ROOT = Path(__file__).parent
 SHORT = (
-    "Welcome to LED Baseball! The 1978 handheld classic is back. Listen "
-    "to the pitch, time your swing, and run the bases.",
+    "Welcome to LED Baseball! The 1978 handheld classic is back. Read "
+    "the pitch, time your swing, and run the bases.",
     "Play ball!")
 LONG = (
     "Welcome to LED Baseball! In 1978, Mattel Electronics brought America's "
     "favorite pastime into the palm of your hand. With a handful of glowing "
-    "red lights, a few buttons, and the sounds of electronic baseball, an "
+    "red lights and a few buttons, an "
     "entire ballpark came to life. Now, nearly half a century later, the "
     "classic handheld baseball experience returns. "
-    "Listen to the pitch. Time your swing. Run the "
+    "Read the pitch. Time your swing. Run the "
     "bases. And see if you have what it takes to win the game. Welcome to "
     "LED Baseball.",
     "Play ball!")
