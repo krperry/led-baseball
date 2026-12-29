@@ -105,6 +105,8 @@ The game remembers your choices in `%APPDATA%\LED Baseball\settings.json`.
 
 - Sounds for blind players: on or off. When off, a game has only the
   original's sounds and no speech.
+- Game sounds: on or off. These are the original's sounds. When off, the
+  sounds for blind players and the opening announcement do not change.
 - Announcements: full, short or off
 - Speakers: stereo or mono
 - Volumes: master, original sounds, ball, runners, fielders, menus, announcer

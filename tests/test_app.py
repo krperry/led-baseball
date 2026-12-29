@@ -346,6 +346,31 @@ def test_end_of_the_game_gives_the_winner(app):
     assert app.page == "Main menu" and app.game is None
 
 
+@pytest.mark.parametrize("blind", main.ON_OFF)
+@pytest.mark.parametrize("game", main.ON_OFF)
+@pytest.mark.parametrize("opening", main.ON_OFF)
+def test_each_kind_of_sound_has_its_own_switch(blind, game, opening):
+    app = make_app()
+    for name, value in (("Sounds for blind players", blind),
+                        ("Game sounds", game),
+                        ("Opening announcement", opening)):
+        app.set_option(name, value)
+    app = make_app()                     # the choices were saved
+    pygame.mixer.stop()                  # nothing left from other tests
+    assert app.welcoming == (opening == "on")
+    app.update(1.6)
+    assert app.channels["announcer"].get_busy() == (opening == "on")
+    app.stop_welcome()
+    for group, name, *details in (
+            ("original", "squeak"), ("original", "horn"),
+            ("ball", "wind_up"), ("fielder", "fielded"),
+            ("menu", "move")):
+        app.stop_sounds()
+        app.play(group, name, *details)
+        assert app.channels[group].get_busy() == (
+            (game if group == "original" else blind) == "on"), name
+
+
 # ---- sounds for blind players do not change the rules --------------------
 def test_accessibility_does_not_change_the_game(app):
     def play(indicators):
