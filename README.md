@@ -99,6 +99,48 @@ pauses, and T repeats the last message.
 One or two people can play a classic game, as on the original. Two people
 take turns at the keyboard. One person bats for both teams.
 
+## Game controller
+
+A game controller works as soon as you connect it. You never need one. The
+names are those of an Xbox controller. On a PlayStation controller, A is
+Cross, B is Circle, X is Square and Y is Triangle.
+
+### In the game
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick, right | RUN: hold it to run, let go to stop. |
+| A | Swing. After three outs: go on. |
+| B | PITCH: ask for the next pitch. |
+| X or Right trigger | RUN: hold it to run, let go to stop. |
+| Y | All of the above. |
+| Left bumper | The count: balls, strikes and outs. |
+| Right bumper | The score. |
+| Left trigger | Where the runners are. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: The inning and who bats; Batting numbers for both teams. |
+
+### In every game
+
+| Control | What it does |
+| --- | --- |
+| Start | Stop the game and open the game menu, or go on. |
+| Back | What to do now. Press it again for the full help page. |
+| Press the left stick | The last message again. |
+
+### In the menus
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Up and down choose a line. Hold it to go on. Left goes back. |
+| A | Choose the line. |
+| B | Go back. |
+| X | The last message again. |
+| Left and right bumper | The first and the last line. |
+| Back | Help. |
+
+The controller vibrates with what happens in the game, if it can. Controller
+vibration, in Settings, turns that on or off for all LED games.
+
 ## Settings
 
 The game remembers your choices in `%APPDATA%\LED Baseball\settings.json`.
@@ -165,6 +207,8 @@ always leads to the newest. You need the
 - `opponent.py`: the computer batter for enhanced games
 - `sounds.py`: every sound, made from arithmetic
 - `picture.py`: draws the handheld
+- `gamepad.py` and `gamepad_keys.py`: game controllers, the same in all LED
+  games
 - `main.py`: keys, menus, speech and sound playback
 - `make_announcement.py` and `make_icon.py`: make two of the assets
 - `assets/`: the help page, the announcement and the icon
