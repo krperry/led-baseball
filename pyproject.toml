@@ -1,6 +1,6 @@
 [project]
 name = "led-baseball"
-version = "1.1.0"
+version = "1.2.0"
 description = "Accessible 1978-style LED baseball game"
 license = "MIT"
 requires-python = ">=3.10"
