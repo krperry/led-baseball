@@ -71,7 +71,7 @@ delay setting makes up for slow headphones.
 ## Speech
 
 `tell()` turns the events of a play into one message. It waits until the
-play's sounds are over. Pressing P drops waiting messages and silences the
+play's sounds are over. Pressing T drops waiting messages and silences the
 screen reader. `make_speaker()` is LED Football's, using accessible_output2,
 with a way to be quiet added.
 

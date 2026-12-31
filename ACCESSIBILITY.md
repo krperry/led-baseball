@@ -11,12 +11,12 @@ to do, and it is not an easier game.
    high notes, and a thud.
 3. Play the fast ball and the curve ball.
 4. Go back and open Batting practice. It runs at half speed.
-5. Press P, wait, and press the Space bar on the second high note.
+5. Press T, wait, and press the Space bar on the second high note.
 6. Listen to how early or late you were, and try again.
 
 ## The pitch
 
-After you press P there is a short click, then silence for 1.5, 2 or 2.5
+After you press T there is a short click, then silence for 1.5, 2 or 2.5
 seconds. Then the ball comes, with one note for each light.
 
 - **Five rising notes:** the ball on its way.
@@ -97,13 +97,12 @@ Press B at any time to hear where everyone is. It is best used between plays.
 
 ## Asking about the game
 
-- S: score
+- S: score, inning and who bats
 - C: balls, strikes and outs
 - B: bases
-- I: inning and who bats
 - G: everything
 - K: batting numbers
-- T: the last message again
+- Grave (`), the key above Tab: the last message again
 - F1 or H: what to do now
 
 None of these change the game. Only Enter moves on to the next half inning.
@@ -112,7 +111,7 @@ None of these change the game. Only Enter moves on to the next half inning.
 
 The game speaks through JAWS, NVDA or another running screen reader, or else
 Windows speech. It never speaks by itself while a ball or runner is moving.
-Pressing P silences any speech, so nothing talks over the pitch.
+Pressing T silences any speech, so nothing talks over the pitch.
 
 Settings, then Announcements, has three choices:
 

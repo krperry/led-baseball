@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pygame
 
+import dialog
 import gamepad
 import sounds
 import speech
@@ -19,7 +20,7 @@ from opponent import Opponent
 from picture import HEIGHT, KEYS, WIDTH, Picture
 
 NAME = "LED Baseball"
-VERSION = "1.3.0"                # keep the same as pyproject.toml
+VERSION = "1.4.0"                # keep the same as pyproject.toml
 # PyInstaller unpacks our files to the folder named by sys._MEIPASS.
 ASSETS = Path(getattr(sys, "_MEIPASS", Path(__file__).parent)) / "assets"
 SETTINGS = Path(os.environ.get("APPDATA", Path.home())) / NAME \
@@ -115,7 +116,9 @@ READER_KEYS = CONTROL_KEYS + (
 # Many laptops need Fn for the F keys, so H does the same as F1.
 SAME_KEYS = {pygame.K_h: pygame.K_F1, pygame.K_KP_ENTER: pygame.K_RETURN}
 RUN_KEYS = (pygame.K_r, pygame.K_RIGHT)
-BUTTONS = {pygame.K_p: "pitch", pygame.K_SPACE: "hit", pygame.K_r: "run",
+PITCH_KEYS = pygame.K_t, pygame.K_p
+BUTTONS = {pygame.K_t: "pitch", pygame.K_p: "pitch",
+           pygame.K_SPACE: "hit", pygame.K_r: "run",
            pygame.K_RIGHT: "run", pygame.K_s: "score",
            pygame.K_RETURN: "score"}
 
@@ -123,10 +126,10 @@ HELP = [
     "You bat and run the bases. The computer pitches and plays the field. "
     "Visitor bats first, then Home. Two people can take turns, or one can "
     "play both teams.",
-    "Press P to pitch. After about 2 seconds the ball comes. You hear a "
-    "quick run of rising notes. The first five are the ball on its way. Then "
-    "the notes jump up. The next three are the strike zone. A low thud is "
-    "the catcher's glove.",
+    "Press T to pitch, or throw. After about 2 seconds the ball comes. You "
+    "hear a quick run of rising notes. The first five are the ball on its "
+    "way. Then the notes jump up. The next three are the strike zone. A low "
+    "thud is the catcher's glove.",
     "Press the Space bar to swing when the ball is in the strike zone. Too "
     "soon or too late is a strike. If you do not swing, the computer calls a "
     "ball or a strike.",
@@ -150,9 +153,9 @@ HELP = [
     "Three outs end your turn. Press Enter to start the next half inning. "
     "Enter is the SCORE key of the handheld. A classic game has five innings "
     "and can end in a tie.",
-    "To ask about the game at any time: S for the score, C for the count, B "
-    "for the bases, I for the inning, G for everything, K for batting "
-    "numbers, and T to hear the last message again.",
+    "To ask about the game at any time: S for the score and the inning, C for "
+    "the count, B for the bases, G for everything, and K for batting numbers. "
+    "Grave, the key above Tab, says the last message again.",
     "Escape stops the game and opens the game menu. F1 or H tells you what "
     "to do now. Press it again for the full help in your web browser.",
 ]
@@ -170,7 +173,7 @@ GUIDE = [
     "there can be a triple or a home run.",
     "When half speed is easy, choose three quarters, then regular. Use "
     "Practice pitch to work on one kind of pitch.",
-    "In Base running practice every pitch is a hit. Press P, then hold R. "
+    "In Base running practice every pitch is a hit. Press T, then hold R. "
     "Listen to how fast the steps come, and stop on a base before the low "
     "beat ends.",
     "The Sound quiz plays a sound and gives you four answers.",
@@ -595,7 +598,7 @@ class App:
         text = self.inning_text()
         if not self.human_bats:
             return f"{text} The computer bats. Listen."
-        return f"{text} Press P to pitch."
+        return f"{text} Press T to pitch."
 
     def everything_text(self):
         g = self.game
@@ -641,8 +644,8 @@ class App:
             return ("The computer is at bat. You can press S, C, B or G to "
                     "follow the game.")
         if g.state == READY:
-            return ("Press P to pitch. Then press the Space bar when the "
-                    "ball reaches the strike zone, on the high notes.")
+            return ("Press T to pitch. Then press the Space bar when the ball "
+                    "reaches the strike zone, on the high notes.")
         if g.state in (WALK, TROT):
             return ("Hold R, or Right Arrow, until your runners stop. "
                     "Nobody can put you out.")
@@ -663,7 +666,7 @@ class App:
             return "Enter: next half inning"
         if not self.human_bats:
             return "The computer is at bat"
-        return {READY: "P: pitch", WINDUP: "Get ready to swing",
+        return {READY: "T: pitch", WINDUP: "Get ready to swing",
                 PITCH: "Space: swing", LIVE: "Hold R: run",
                 WALK: "Hold R: walk to first base",
                 TROT: "Hold R: run the bases"}.get(state, "")
@@ -734,7 +737,7 @@ class App:
             self.show_help()
             return
         self.tip = ""
-        if key == pygame.K_t:
+        if key == pygame.K_BACKQUOTE:
             self.say(self.message)
         elif self.page == "game":
             self.game_key(key)
@@ -759,7 +762,8 @@ class App:
             self.press_score()
         elif key == pygame.K_s:          # only tells; never starts anything
             self.show_score = 2.0
-            self.say(self.score_text(), always=False)
+            self.say(f"{self.score_text()} {self.inning_text()}",
+                     always=False)
         elif key == pygame.K_c:
             self.say(f"{self.count_text()} {plural(g.outs, 'out')}.")
         elif key == pygame.K_b:
@@ -770,10 +774,10 @@ class App:
             self.say(self.everything_text())
         elif key == pygame.K_k:
             self.say(self.numbers_text())
-        elif key in (pygame.K_p, pygame.K_SPACE, *RUN_KEYS):
+        elif key in (*PITCH_KEYS, pygame.K_SPACE, *RUN_KEYS):
             if not self.human_bats or g.state in (HALF, OVER):
                 self.play("menu", "not_now")
-            elif key == pygame.K_p:
+            elif key in PITCH_KEYS:
                 if g.state == READY:
                     self.be_quiet()
                     g.pitch()
@@ -1099,7 +1103,7 @@ class App:
             return
         for name, (rect, _, _) in KEYS.items():
             if rect.collidepoint(x, y):
-                self.key({"score": pygame.K_RETURN, "pitch": pygame.K_p,
+                self.key({"score": pygame.K_RETURN, "pitch": pygame.K_t,
                           "hit": pygame.K_SPACE, "run": pygame.K_r}[name])
 
     # ---- time ------------------------------------------------------------
@@ -1181,7 +1185,7 @@ class App:
             self.running = False
         elif event.type == pygame.KEYDOWN:
             if not event.mod & pygame.KMOD_ALT:   # Alt+F4, Alt+Tab
-                self.key(event.key)
+                self.key(dialog.key_of(event))
         elif event.type == pygame.KEYUP:
             self.key_up(event.key)
         elif event.type == pygame.MOUSEBUTTONDOWN:

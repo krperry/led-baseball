@@ -37,7 +37,7 @@ lights, four digits, four keys and a one-bit beeper.
 
 You bat and run the bases. The computer pitches and plays the field.
 
-1. Press P. After 1.5, 2 or 2.5 seconds the ball comes, one light at a time.
+1. Press T. After 1.5, 2 or 2.5 seconds the ball comes, one light at a time.
 2. Press the Space bar when it is in the strike zone, on the high notes.
 3. One, two or three beeps mean a hit. Hold R to run, and let go to stop.
 4. Be on a base when the fielder's light goes out and the low beat stops.
@@ -45,27 +45,26 @@ You bat and run the bases. The computer pitches and plays the field.
 
 ## Keys
 
-- P: pitch
+- T: pitch, or throw
 - Space bar: hit
 - R or Right Arrow: run, for as long as you hold it
 - Enter: the handheld's SCORE key. After three outs it starts the next half
   inning.
-- S: score
+- S: score and inning
 - C: count of balls, strikes and outs
 - B: bases
-- I: inning
 - G: all about the game
 - K: batting numbers
-- T: repeat the last message
+- Grave (`), the key above Tab: repeat the last message
 - F1 or H: what to do now; press again for the full help page
 - Escape: stop the game and open the game menu
 
-S, C, B, I, G, K and T only tell you something. They never change the game.
+S, C, B, G, K and Grave only tell you something. They never change the game.
 In the menus, use Up and Down Arrow, Enter or Right Arrow to choose, and Left
 Arrow or Escape to go back. The mouse also works.
 
-Two keys differ from LED Football: here P pitches and R runs. So Escape
-pauses, and T repeats the last message.
+Two keys differ from LED Football: here T pitches and R runs. Escape pauses,
+and Grave repeats the last message, as it does in all the games.
 
 ## Rules
 
@@ -116,9 +115,9 @@ Circle, X is Square and Y is Triangle.
 | X or Right trigger | RUN: hold it to run, let go to stop. |
 | Y | All of the above. |
 | Left bumper | The count: balls, strikes and outs. |
-| Right bumper | The score. |
+| Right bumper | The score, the inning and who bats. |
 | Left trigger | Where the runners are. |
-| Right stick, up and down | Choose one of these, and press the stick to do it: The inning and who bats; Batting numbers for both teams. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: Batting numbers for both teams. |
 
 ### In every game
 

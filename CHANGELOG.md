@@ -3,6 +3,13 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.4.0, 31 December 2026
+
+- T now pitches, so that your left hand can throw the ball. P still works.
+- Grave, the key above Tab, says the last message again, where T did that
+  before.
+- S tells the inning together with the score. I still tells the inning alone.
+
 ## 1.3.0, 31 December 2026
 
 - **Game controllers are now off until you turn them on.** If you play with a

@@ -84,7 +84,7 @@ def test_every_light_of_a_pitch_has_its_sound_at_the_same_moment(app):
             app.game.run(True)
             app.game.score()
             app.update(0.01)
-        app.key(pygame.K_p)
+        app.key(pygame.K_t)
         app.played.clear()
         path = PITCHES[app.game.pitch_name].path
         for _ in range(4000):
@@ -112,7 +112,7 @@ def test_nothing_gives_the_call_away_before_it_is_made(app):
         app.start(Rules(only_pitch="slow ball"))
         app.game.rng = random.Random(seed)
         app.played.clear()
-        app.key(pygame.K_p)
+        app.key(pygame.K_t)
         while app.game.balls + app.game.strikes == 0:
             before = list(app.played)
             app.update(0.005)
@@ -136,7 +136,7 @@ def test_a_player_can_bat_by_ear_alone():
     for _ in range(60):
         a.start(Rules())
         high.clear()
-        a.key(pygame.K_p)
+        a.key(pygame.K_t)
         while a.game.state in ("windup", "pitch"):
             a.update(0.002)
             if len(high) == 2 and not a.game.swing:
@@ -160,10 +160,18 @@ def test_run_is_held_and_let_go(app):
         assert app.game.runners[0] == there
 
 
+@pytest.mark.parametrize("key", [pygame.K_t, pygame.K_p])
+def test_both_keys_pitch(app, key):
+    assert app.game.state == READY
+    app.key(key)
+    assert app.game.state != READY
+
+
 def test_asking_never_changes_the_game(app):
     g = app.game
     g.scores, g.outs, g.balls, g.runners = [3, 2], 1, 2, [THIRD, FIRST]
-    for key, words in ((pygame.K_s, "Visitor 3, Home 2."),
+    for key, words in ((pygame.K_s, "Visitor 3, Home 2. Top of inning 1, "
+                                     "Visitor at bat."),
                        (pygame.K_c, "2 balls, 0 strikes. 1 out."),
                        (pygame.K_b, "Runners on first and third."),
                        (pygame.K_i, "Top of inning 1, Visitor at bat."),
@@ -174,7 +182,7 @@ def test_asking_never_changes_the_game(app):
     for words in ("Top of inning 1", "1 out.", "2 balls", "first and third",
                   "Home 2", "PRO 1"):
         assert words in app.spoken[-1]
-    app.key(pygame.K_t)
+    app.key(pygame.K_BACKQUOTE)
     assert "PRO 1" in app.spoken[-1]
     g.state = HALF
     app.key(pygame.K_s)
@@ -202,7 +210,7 @@ def test_bases_are_told_during_a_run(app):
 
 def test_keys_pressed_at_the_wrong_time_only_thud(app):
     app.game.state = HALF
-    for key in (pygame.K_p, pygame.K_SPACE, pygame.K_r):
+    for key in (pygame.K_t, pygame.K_SPACE, pygame.K_r):
         app.key(key)
     assert len(heard(app, "not_now")) == 3 and app.game.state == HALF
 
@@ -285,13 +293,13 @@ def test_pitch_silences_waiting_speech(app):
     hushed = []
     app.hush = lambda: hushed.append(1)
     app.say_later(0.5, "too late")
-    app.key(pygame.K_p)
+    app.key(pygame.K_t)
     run_for(app, 1.3)
     assert "too late" not in app.spoken and hushed
 
 
 def test_no_speech_while_the_ball_or_a_runner_moves(app):
-    app.key(pygame.K_p)
+    app.key(pygame.K_t)
     count = len(app.spoken)
     while app.game.state in ("windup", "pitch"):
         app.update(0.005)
@@ -380,7 +388,7 @@ def test_accessibility_does_not_change_the_game(app):
         keys = random.Random(5)
         states = []
         for _ in range(4000):
-            app.key(keys.choice([pygame.K_p, pygame.K_SPACE, pygame.K_r,
+            app.key(keys.choice([pygame.K_t, pygame.K_SPACE, pygame.K_r,
                                  pygame.K_RETURN, pygame.K_b]))
             if keys.random() < 0.2:
                 app.key_up(pygame.K_r)
@@ -403,7 +411,7 @@ def test_sighted_game_has_only_the_original_sounds_and_no_speech(app):
                 groups.append(name),
             "stop": lambda self: None, "get_busy": lambda self: False})()
     for _ in range(1500):
-        app.key(pygame.K_p)
+        app.key(pygame.K_t)
         app.key(pygame.K_SPACE) if app.game.ball == "home" else None
         app.game.run(app.game.state in (LIVE, WALK, "trot"))
         app.update(0.02)
@@ -497,7 +505,7 @@ def test_computer_opponent_bats_for_home(app):
     app.game.state, app.game.outs = HALF, 3
     app.key(pygame.K_RETURN)
     assert not app.human_bats
-    app.key(pygame.K_p)
+    app.key(pygame.K_t)
     assert app.game.state == READY               # it is not your turn
     run_for(app, 60)
     assert "pitch" in {p[0] for p in app.played} or heard(app, "ball")
@@ -550,7 +558,7 @@ def test_batting_practice_says_how_early_or_late(app):
                         ("home", "On time, right over the plate")):
         open_line(app, "Practice", "Batting practice")
         assert app.game.rules.endless and app.game.rules.speed == 0.5
-        app.key(pygame.K_p)
+        app.key(pygame.K_t)
         while app.game.ball != spot:
             app.update(0.002)
         app.update(0.03)
@@ -562,7 +570,7 @@ def test_batting_practice_says_how_early_or_late(app):
 def test_running_practice_gives_a_hit_every_time(app):
     app.set_option("Practice hit", "triple")
     open_line(app, "Practice", "Base running practice")
-    app.key(pygame.K_p)
+    app.key(pygame.K_t)
     run_for(app, 1.2)
     assert app.game.state == LIVE and len(heard(app, "beep")) == 3
 
@@ -697,7 +705,7 @@ def test_drawing_happens_only_when_something_changes(app):
     assert app.drawn is seen
     app.set_option("High contrast", "on")
     app.draw()
-    app.key(pygame.K_p)
+    app.key(pygame.K_t)
     run_for(app, 0.2)
     app.draw()
     assert app.drawn != seen
