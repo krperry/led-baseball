@@ -432,12 +432,14 @@ def test_menus_open_every_page_and_come_back(app):
     assert not app.running
 
 
-def test_every_line_of_every_page_leads_somewhere():
+def test_every_line_of_every_page_leads_somewhere(app):
     starts = ("Classic PRO 1", "Classic PRO 2", "Start the enhanced game",
               "Batting practice", "Base running practice",
               "Go on with the game", main.SWITCH, "Start this game again",
               "Leave the game", "Full help page", main.REPLAY, main.RESTORE,
-              "Learn the sounds", "Sound quiz", *main.TEXTS)
+              "Learn the sounds", "Sound quiz", *main.TEXTS,
+              "Check for updates", "Send a problem report",
+              "Open the log folder")
     for lines in PAGES.values():
         for line in lines:
             assert line in PAGES or line in OPTIONS or line in starts
