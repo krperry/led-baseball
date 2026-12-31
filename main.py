@@ -19,7 +19,7 @@ from opponent import Opponent
 from picture import HEIGHT, KEYS, WIDTH, Picture
 
 NAME = "LED Baseball"
-VERSION = "1.2.0"                # keep the same as pyproject.toml
+VERSION = "1.3.0"                # keep the same as pyproject.toml
 # PyInstaller unpacks our files to the folder named by sys._MEIPASS.
 ASSETS = Path(getattr(sys, "_MEIPASS", Path(__file__).parent)) / "assets"
 SETTINGS = Path(os.environ.get("APPDATA", Path.home())) / NAME \
